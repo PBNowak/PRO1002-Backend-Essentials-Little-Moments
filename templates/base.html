@@ -8,16 +8,25 @@
 </head>
 <body>
 
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+
     <header>
         <h1>Little Moments 🌿</h1>
         <p>Finding beauty in nature and everyday life.</p>
 
-        <nav>
-            <a href="/">Home</a>
-        </nav>
+        
+<nav aria-label="Main navigation">
+    <a href="{{ url_for('home') }}">Home</a>
+</nav>
+
     </header>
 
-    <main>
+    
+<main id="main-content">
+
         {% block content %}
         {% endblock %}
     </main>

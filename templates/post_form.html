@@ -14,9 +14,13 @@
 <h2>{{ "Edit Blog Post" if editing else "Create New Blog Post" }}</h2>
 
 
-    {% if error %}
-        <p role="alert">{{ error }}</p>
-    {% endif %}
+    
+{% if error %}
+    <p id="form-error" role="alert">
+        {{ error }}
+    </p>
+{% endif %}
+
 
     
 <form method="POST" action="{{ url_for('edit_post', post_id=post_id) if editing else url_for('new_post') }}">

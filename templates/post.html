@@ -8,7 +8,14 @@
 <article>
     <h2>{{ post.title }}</h2>
 
-    <p>Published: {{ post.published_date }}</p>
+    
+<p>
+    Published:
+    <time datetime="{{ post.published_date }}">
+        {{ post.published_date }}
+    </time>
+</p>
+
 
     <div>
         <p>{{ post.body }}</p>
@@ -45,7 +52,14 @@
         <article>
             <h4>{{ comment.title }}</h4>
 
-            <p>Posted: {{ comment.created_date }}</p>
+            
+<p>
+    Posted:
+    <time datetime="{{ comment.created_date }}">
+        {{ comment.created_date }}
+    </time>
+</p>
+
 
             <p>{{ comment.body }}</p>
         </article>

@@ -25,7 +25,14 @@
         <article>
             <h3>{{ post.title }}</h3>
 
-            <p>Published: {{ post.published_date }}</p>
+            
+<p>
+    Published:
+    <time datetime="{{ post.published_date }}">
+        {{ post.published_date }}
+    </time>
+</p>
+
 
             
 
@@ -44,9 +51,12 @@
 </div>
 
 <p>
-    <a href="{{ url_for('post_detail', post_id=post.id) }}">
-        Read More →
-    </a>
+    
+<a href="{{ url_for('post_detail', post_id=post.id) }}"
+   aria-label="Read more about {{ post.title }}">
+    Read More →
+</a>
+
 </p>
 
 
