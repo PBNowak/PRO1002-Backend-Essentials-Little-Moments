@@ -48,3 +48,28 @@ def test_create_post(tmp_path, monkeypatch):
     assert post is not None
     assert post["title"] == "Test Blog Post"
     assert post["body"] == "This is a test blog post."
+
+def test_update_post(tmp_path, monkeypatch):
+    test_db = tmp_path / "test_blog.db"
+
+    monkeypatch.setattr(database, "DATABASE", str(test_db))
+
+    database.init_db()
+
+    post_id = database.create_post(
+        "Original Title",
+        "Original content.",
+        []
+    )
+
+    database.update_post(
+        post_id,
+        "Updated Title",
+        "Updated content.",
+        []
+    )
+
+    post = database.get_post(post_id)
+
+    assert post["title"] == "Updated Title"
+    assert post["body"] == "Updated content."
