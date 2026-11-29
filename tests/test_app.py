@@ -46,4 +46,28 @@ def test_post_detail(tmp_path, monkeypatch):
     assert b"A Walk in the Forest" in response.data
     assert b"Today was a peaceful day in nature." in response.data
 
+def test_create_post_form(tmp_path, monkeypatch):
+    test_db = tmp_path / "test_blog.db"
+
+    monkeypatch.setattr(database, "DATABASE", str(test_db))
+    database.init_db()
+
+    client = app.test_client()
+
+    response = client.post(
+        "/post/new",
+        data={
+            "title": "My New Blog Post",
+            "body": "A lovely afternoon outside."
+        }
+    )
+
+    assert response.status_code == 302
+
+    posts = database.get_all_posts()
+
+    assert len(posts) == 1
+    assert posts[0]["title"] == "My New Blog Post"
+
+
 
