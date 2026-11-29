@@ -2,6 +2,20 @@
 import database
 from app import app
 
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def configure_test_app():
+    app.config["TESTING"] = True
+    app.config["WTF_CSRF_ENABLED"] = False
+
+    yield
+
+    app.config["WTF_CSRF_ENABLED"] = True
+    app.config["TESTING"] = False
+
+
 
 def test_homepage(tmp_path, monkeypatch):
     test_db = tmp_path / "test_blog.db"
@@ -139,6 +153,30 @@ def test_create_post_long_title(tmp_path, monkeypatch):
 
     assert response.status_code == 400
     assert len(posts) == 0
+
+def test_csrf_protection(tmp_path, monkeypatch):
+    test_db = tmp_path / "test_blog.db"
+
+    monkeypatch.setattr(database, "DATABASE", str(test_db))
+    database.init_db()
+
+    app.config["WTF_CSRF_ENABLED"] = True
+
+    client = app.test_client()
+
+    response = client.post(
+        "/post/new",
+        data={
+            "title": "Unprotected Post",
+            "body": "This request has no CSRF token."
+        }
+    )
+
+    posts = database.get_all_posts()
+
+    assert response.status_code == 400
+    assert len(posts) == 0
+
 
 
 

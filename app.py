@@ -18,11 +18,22 @@ from database import (
     create_comment
 )
 
+import os
+from flask_wtf.csrf import CSRFProtect
+
+
 
 
 
 
 app = Flask(__name__)
+
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY", "local-development-only-key"
+)
+
+csrf = CSRFProtect(app)
+
 
 
 @app.route("/")

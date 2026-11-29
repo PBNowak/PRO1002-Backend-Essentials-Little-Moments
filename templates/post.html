@@ -64,6 +64,9 @@
 <form method="POST"
       action="{{ url_for('add_comment', post_id=post.id) }}">
 
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
     <div>
         <label for="comment-title">Comment Title</label>
         <input
