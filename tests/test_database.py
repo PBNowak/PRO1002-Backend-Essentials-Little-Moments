@@ -1,12 +1,18 @@
 
-import sqlite3
-from pathlib import Path
+import database
 
 
-def test_database_tables():
-    database_path = Path(__file__).resolve().parent.parent / "blog.db"
+def test_database_tables(tmp_path, monkeypatch):
+    # Create a temporary database for testing
+    test_db = tmp_path / "test_blog.db"
 
-    connection = sqlite3.connect(database_path)
+    monkeypatch.setattr(database, "DATABASE", str(test_db))
+
+    # Create the database tables
+    database.init_db()
+
+    # Check that all four tables exist
+    connection = database.get_connection()
 
     try:
         tables = connection.execute("""
@@ -15,7 +21,7 @@ def test_database_tables():
             WHERE type = 'table'
         """).fetchall()
 
-        table_names = {table[0] for table in tables}
+        table_names = {table["name"] for table in tables}
 
         assert {"posts", "comments", "tags", "post_tags"}.issubset(
             table_names
@@ -23,3 +29,22 @@ def test_database_tables():
 
     finally:
         connection.close()
+
+def test_create_post(tmp_path, monkeypatch):
+    test_db = tmp_path / "test_blog.db"
+
+    monkeypatch.setattr(database, "DATABASE", str(test_db))
+
+    database.init_db()
+
+    post_id = database.create_post(
+        "Test Blog Post",
+        "This is a test blog post.",
+        []
+    )
+
+    post = database.get_post(post_id)
+
+    assert post is not None
+    assert post["title"] == "Test Blog Post"
+    assert post["body"] == "This is a test blog post."
