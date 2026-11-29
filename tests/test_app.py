@@ -119,6 +119,28 @@ def test_submit_comment(tmp_path, monkeypatch):
     assert comments[0]["title"] == "Lovely Story"
     assert comments[0]["body"] == "I really enjoyed reading this!"
 
+def test_create_post_long_title(tmp_path, monkeypatch):
+    test_db = tmp_path / "test_blog.db"
+
+    monkeypatch.setattr(database, "DATABASE", str(test_db))
+    database.init_db()
+
+    client = app.test_client()
+
+    response = client.post(
+        "/post/new",
+        data={
+            "title": "A" * 201,
+            "body": "This post has a title that is too long."
+        }
+    )
+
+    posts = database.get_all_posts()
+
+    assert response.status_code == 400
+    assert len(posts) == 0
+
+
 
 
 

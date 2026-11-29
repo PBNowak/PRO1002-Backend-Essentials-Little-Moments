@@ -90,6 +90,17 @@ def new_post():
                 tags=tags,
                 selected_tags=selected_tags
             ), 400
+        
+        if len(title) > 200:
+            return render_template(
+                "post_form.html",
+                error="The title must be 200 characters or fewer.",
+                title=title,
+                body=body,
+                tags=tags,
+                selected_tags=selected_tags
+            ), 400
+
 
         valid_tag_ids = {str(tag["id"]) for tag in tags}
 
