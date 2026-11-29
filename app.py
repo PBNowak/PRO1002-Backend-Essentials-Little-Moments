@@ -28,9 +28,15 @@ from flask_wtf.csrf import CSRFProtect
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = os.environ.get(
-    "SECRET_KEY", "local-development-only-key"
-)
+
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
+
+if not app.config["SECRET_KEY"]:
+    if os.environ.get("FLASK_ENV") == "production":
+        raise RuntimeError("SECRET_KEY must be set in production.")
+
+    app.config["SECRET_KEY"] = "local-development-only-key"
+
 
 csrf = CSRFProtect(app)
 
@@ -221,5 +227,7 @@ def add_comment(post_id):
     ), 400
 
 
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
+

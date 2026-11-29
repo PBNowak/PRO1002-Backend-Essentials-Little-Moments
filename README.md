@@ -115,3 +115,27 @@ python -m pytest -v
 ```
 
 The project currently includes 10 automated tests.
+
+
+## Security and Validation
+
+Little Moments includes several security and validation measures:
+
+- **CSRF protection:** Flask-WTF protects forms against cross-site request forgery.
+- **Server-side validation:** Posts and comments cannot be submitted with empty titles or content.
+- **Title length limits:** Post and comment titles are limited to 200 characters.
+- **Tag validation:** Submitted tag IDs are checked against existing tags.
+- **XSS protection:** Jinja2 automatically escapes content in standard HTML templates.
+- **Error handling:** Requests for nonexistent blog posts return HTTP 404.
+- **SQL injection protection:** Database queries use parameterized SQL statements with placeholders (`?`) instead of inserting user input directly into SQL commands.
+- **Database integrity:** SQLite foreign keys are enabled, and database write operations use transactions with rollback handling when SQLite errors occur.
+
+
+Automated tests check important validation rules and verify that form submissions without CSRF tokens are rejected.
+
+### Current Limitations
+
+- The application does not currently include user accounts or authentication. Post creation and editing are therefore not restricted to authorized users.
+- The fallback Flask secret key is intended for local development only. A secure environment variable must be configured before deployment.
+- The application is intended as a coursework prototype, not a production-ready public website.
+
