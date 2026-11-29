@@ -90,6 +90,36 @@ def test_create_post_empty_title(tmp_path, monkeypatch):
     assert response.status_code == 400
     assert len(posts) == 0
 
+def test_submit_comment(tmp_path, monkeypatch):
+    test_db = tmp_path / "test_blog.db"
+
+    monkeypatch.setattr(database, "DATABASE", str(test_db))
+    database.init_db()
+
+    post_id = database.create_post(
+        "A Rainy Afternoon",
+        "A quiet day at home.",
+        []
+    )
+
+    client = app.test_client()
+
+    response = client.post(
+        f"/post/{post_id}/comment",
+        data={
+            "title": "Lovely Story",
+            "body": "I really enjoyed reading this!"
+        }
+    )
+
+    comments = database.get_comments_for_post(post_id)
+
+    assert response.status_code == 302
+    assert len(comments) == 1
+    assert comments[0]["title"] == "Lovely Story"
+    assert comments[0]["body"] == "I really enjoyed reading this!"
+
+
 
 
 
