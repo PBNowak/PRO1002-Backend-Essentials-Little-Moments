@@ -73,3 +73,31 @@ def test_update_post(tmp_path, monkeypatch):
 
     assert post["title"] == "Updated Title"
     assert post["body"] == "Updated content."
+
+def test_create_comment(tmp_path, monkeypatch):
+    test_db = tmp_path / "test_blog.db"
+
+    monkeypatch.setattr(database, "DATABASE", str(test_db))
+
+    database.init_db()
+
+    # Create a post for the comment
+    post_id = database.create_post(
+        "Test Post",
+        "This is a test post.",
+        []
+    )
+
+    # Add a comment to the post
+    database.create_comment(
+        post_id,
+        "Test Comment",
+        "This is a test comment."
+    )
+
+    # Retrieve comments for the post
+    comments = database.get_comments_for_post(post_id)
+
+    assert len(comments) == 1
+    assert comments[0]["title"] == "Test Comment"
+    assert comments[0]["body"] == "This is a test comment."
