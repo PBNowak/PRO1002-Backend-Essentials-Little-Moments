@@ -101,3 +101,41 @@ def test_create_comment(tmp_path, monkeypatch):
     assert len(comments) == 1
     assert comments[0]["title"] == "Test Comment"
     assert comments[0]["body"] == "This is a test comment."
+
+def test_post_tags(tmp_path, monkeypatch):
+    test_db = tmp_path / "test_blog.db"
+
+    monkeypatch.setattr(database, "DATABASE", str(test_db))
+
+    database.init_db()
+
+    # Create two sample tags
+    connection = database.get_connection()
+
+    try:
+        connection.execute(
+            "INSERT INTO tags (name) VALUES (?)",
+            ("Nature",)
+        )
+        connection.execute(
+            "INSERT INTO tags (name) VALUES (?)",
+            ("Everyday Life",)
+        )
+        connection.commit()
+
+    finally:
+        connection.close()
+
+    # Create a post with both tags
+    post_id = database.create_post(
+        "A Walk in the Woods",
+        "A peaceful afternoon in nature.",
+        [1, 2]
+    )
+
+    # Retrieve the tags belonging to the post
+    tags = database.get_tags_for_post(post_id)
+
+    tag_names = {tag["name"] for tag in tags}
+
+    assert tag_names == {"Nature", "Everyday Life"}
