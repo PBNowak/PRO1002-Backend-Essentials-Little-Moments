@@ -177,6 +177,34 @@ def test_csrf_protection(tmp_path, monkeypatch):
     assert response.status_code == 400
     assert len(posts) == 0
 
+def test_edit_post_form(tmp_path, monkeypatch):
+    test_db = tmp_path / "test_blog.db"
+
+    monkeypatch.setattr(database, "DATABASE", str(test_db))
+    database.init_db()
+
+    post_id = database.create_post(
+        "Original Title",
+        "Original content.",
+        []
+    )
+
+    client = app.test_client()
+
+    response = client.post(
+        f"/post/{post_id}/edit",
+        data={
+            "title": "Updated Title",
+            "body": "Updated content."
+        }
+    )
+
+    post = database.get_post(post_id)
+
+    assert response.status_code == 302
+    assert post["title"] == "Updated Title"
+    assert post["body"] == "Updated content."
+
 
 
 
