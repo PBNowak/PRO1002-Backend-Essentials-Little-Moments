@@ -69,5 +69,27 @@ def test_create_post_form(tmp_path, monkeypatch):
     assert len(posts) == 1
     assert posts[0]["title"] == "My New Blog Post"
 
+def test_create_post_empty_title(tmp_path, monkeypatch):
+    test_db = tmp_path / "test_blog.db"
+
+    monkeypatch.setattr(database, "DATABASE", str(test_db))
+    database.init_db()
+
+    client = app.test_client()
+
+    response = client.post(
+        "/post/new",
+        data={
+            "title": "",
+            "body": "This post has no title."
+        }
+    )
+
+    posts = database.get_all_posts()
+
+    assert response.status_code == 400
+    assert len(posts) == 0
+
+
 
 
