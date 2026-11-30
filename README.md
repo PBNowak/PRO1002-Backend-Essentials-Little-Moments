@@ -23,6 +23,9 @@ The blog focuses on nature, everyday life, and personal stories.
 - Add comments to blog posts
 - Validate form submissions
 - Store posts, tags, and comments in SQLite
+- Responsive layout for desktop and mobile screens
+- Accessible navigation, form labels, keyboard focus indicators, and skip-to-content link
+
 
 ## Project Structure
 
@@ -33,6 +36,8 @@ The blog focuses on nature, everyday life, and personal stories.
 - `templates/` — HTML templates
 - `tests/` — Automated database and Flask tests
 - `requirements.txt` — Python dependencies
+- `static/css/style.css` — Stylesheet for the blog's layout, colors, forms, and responsive design
+
 
 
 ## Installation and Setup
@@ -114,7 +119,9 @@ Run the following command from the main project folder:
 python -m pytest -v
 ```
 
-The project currently includes 10 automated tests.
+
+The project currently includes 13 automated tests: 5 database tests and 8 Flask integration and security tests.
+
 
 
 ## Security and Validation
