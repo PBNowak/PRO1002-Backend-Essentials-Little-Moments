@@ -146,3 +146,17 @@ Automated tests check important validation rules and verify that form submission
 - The fallback Flask secret key is intended for local development only. A secure environment variable must be configured before deployment.
 - The application is intended as a coursework prototype, not a production-ready public website.
 
+
+## Setup Verification
+
+The database initialization process was tested in a separate temporary folder.
+
+Running `python database.py` successfully:
+
+- Created a new SQLite database (`blog.db`)
+- Created the required database tables using `schema.sql`
+- Added sample blog content using `seed.sql`
+
+This confirmed that the database can be initialized without an existing database file.
+
+The project was also tested using pytest, with 13 automated tests passing.
