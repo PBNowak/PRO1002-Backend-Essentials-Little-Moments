@@ -1,0 +1,334 @@
+
+/* Little Moments - Color Palette */
+
+:root {
+    --background: #F8F6F1;
+    --surface: #FFFFFF;
+    --primary: #526B55;
+    --primary-dark: #344B38;
+    --text: #333A32;
+    --text-light: #687268;
+    --border: #DDDCD3;
+}
+
+/* Basic Page Styling */
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+
+/* Header and Navigation */
+
+header {
+    background-color: var(--surface);
+    text-align: center;
+    padding: 35px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    color: var(--primary-dark);
+    font-size: 36px;
+    margin: 0;
+}
+
+header p {
+    color: var(--text-light);
+    margin: 8px 0 20px;
+}
+
+nav a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background-color: var(--background);
+}
+
+nav a:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* Main Content Layout */
+
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+main section {
+    margin-bottom: 40px;
+}
+
+main h2 {
+    color: var(--primary-dark);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+main h3 {
+    color: var(--primary);
+}
+
+
+/* Blog Post Cards */
+
+main article {
+    background-color: var(--surface);
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+main article h3 {
+    margin-top: 0;
+}
+
+main article p {
+    color: var(--text-light);
+}
+
+main article a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main article a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+main article hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+}
+
+
+/* Blog Tags */
+
+main article div a {
+    display: inline-block;
+    background-color: #E8EFE6;
+    color: var(--primary-dark);
+    padding: 4px 12px;
+    margin: 4px 5px 4px 0;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+main article div a:hover {
+    background-color: #D4E2D0;
+    text-decoration: none;
+}
+
+
+/* Buttons */
+
+.button {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: var(--primary-dark);
+    color: white;
+}
+
+.button:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 3px;
+}
+
+
+/* Accessibility - Skip Link */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 20px;
+    background-color: var(--primary-dark);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+
+/* Footer */
+
+footer {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 25px 20px;
+    margin-top: 50px;
+}
+
+footer p {
+    color: var(--text-light);
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* Blog Forms */
+
+main form {
+    background-color: var(--surface);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    margin-top: 20px;
+}
+
+main form > div {
+    margin-bottom: 20px;
+}
+
+main form label {
+    display: block;
+    font-weight: bold;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+
+/* Form Input Fields */
+
+main form input[type="text"],
+main form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+main form textarea {
+    resize: vertical;
+    min-height: 180px;
+}
+
+main form input[type="text"]:focus,
+main form textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+
+/* Tag Checkboxes */
+
+main form fieldset {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+main form legend {
+    color: var(--primary-dark);
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+main form fieldset div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+main form fieldset label {
+    display: inline;
+    margin-bottom: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+main form input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+
+/* Form Submit Buttons */
+
+main form button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+main form button:hover {
+    background-color: var(--primary-dark);
+}
+
+main form button:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 3px;
+}
+
+
+/* Main Content Links */
+
+main > p a,
+main section > p a:not(.button) {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main > p a:hover,
+main section > p a:not(.button):hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+main a:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
